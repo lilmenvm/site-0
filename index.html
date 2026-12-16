@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>4 Years of Knowing Malak ✨</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية النجوم والتوهج الديناميكي -->
+    <div id="stars-container"></div>
+    <div id="ambient-glow"></div>
+
+    <!-- طبقة الاحتفال عند وصول العداد للصفر -->
+    <div id="celebration-layer" aria-hidden="true"></div>
+
+    <!-- طبقة البلالين والنجوم والأقمار عند فتح صفحة الرسالة -->
+    <div id="letter-sky-layer" aria-hidden="true"></div>
+
+    <!-- طبقة الأشكال المتحركة مع حركة الماوس -->
+    <div id="cursor-shapes-layer" aria-hidden="true"></div>
+
+    <!-- شاشة الباسورد -->
+    <div id="password-screen" class="password-overlay">
+        <div class="glass-card lock-box">
+            <div class="lock-icon">
+                <i class="fas fa-moon"></i>
+            </div>
+            <h2 class="fancy-title">For Malak ✨</h2>
+            <p class="subtitle">اكتبي الباسورد عشان تشوفي المفاجأة</p>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="••••" maxlength="10" inputmode="numeric">
+                <button id="unlock-btn"><i class="fas fa-arrow-left"></i></button>
+            </div>
+            <p id="error-msg" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- الغلاف الخارجي للموقع (يفتح تلقائياً بعد 3 ثوانٍ) -->
+    <section id="outer-cover" class="cover-overlay hidden" aria-label="غلاف الموقع">
+        <div class="glass-card cover-card">
+            <div class="cover-orb">
+                <i class="fas fa-sparkles"></i>
+            </div>
+            <span class="cover-tag">25 / 12 / 2022 — 2026</span>
+            <h1 class="cover-title">4 Years With <span class="highlight">Malak</span></h1>
+            <p class="cover-desc">دفتر ذكريات ليلي يجمع عداد الانتظار، رسالتي ليكي، صورنا، ومحطات مبتتنسيش 💙</p>
+            <div class="cover-auto-progress" aria-hidden="true">
+                <div id="cover-progress-bar" class="cover-auto-bar"></div>
+            </div>
+            <p id="cover-countdown-text" class="cover-auto-hint">جاري الفتح تلقائياً خلال 3 ثوانٍ...</p>
+        </div>
+    </section>
+
+    <!-- محتوى الموقع بنظام الصفحات -->
+    <main id="main-content" class="hidden app-shell">
+
+        <!-- شريط علوي من الأقمار والنجوم -->
+        <div class="top-celestial-ribbon glass-card" aria-hidden="true">
+            <div class="celestial-track" id="top-celestial-track"></div>
+        </div>
+        
+        <!-- مشغل الموسيقى ثابت فوق عشان يفضل شغال مع التقليب -->
+        <header class="top-player">
+            <div class="music-player glass-card" id="player-card">
+                <div class="album-art-wrapper">
+                    <img src="cover.jpg" alt="Album Cover" id="album-cover" crossorigin="anonymous" onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?w=300&q=80'">
+                </div>
+                <div class="song-info">
+                    <div class="song-title-row">
+                        <h3>Awakher Al Shita</h3>
+                        <div class="eq-bars" id="eq-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <p>Elissa</p>
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="time-stamps">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+                <button class="play-btn" id="play-btn" aria-label="Play/Pause">
+                    <i class="fas fa-play" id="play-icon"></i>
+                </button>
+                <audio id="audio-player" src="Albumaty.Com.Elissa.Awakher_Al_Shita.mp3" preload="auto" loop></audio>
+            </div>
+        </header>
+
+        <!-- حاوية الصفحات -->
+        <div class="pages-wrapper" id="pages-wrapper">
+
+            <!-- الصفحة 1: العداد التنازلي -->
+            <section class="page active" data-page="0" data-title="العد التنازلي">
+                <div class="page-center">
+                    <div class="badge">25 Dec 2022 - 2026</div>
+                    <h1 class="main-title">4 Years With <span class="highlight">Malak</span></h1>
+                    <p class="hero-sub">العد التنازلي لمرور 4 سنين على أجمل صدفة ✨</p>
+                    
+                    <div id="countdown" class="countdown-grid">
+                        <div class="time-box glass-card">
+                            <span id="days">00</span>
+                            <small>يوم</small>
+                        </div>
+                        <div class="time-box glass-card">
+                            <span id="hours">00</span>
+                            <small>ساعة</small>
+                        </div>
+                        <div class="time-box glass-card">
+                            <span id="minutes">00</span>
+                            <small>دقيقة</small>
+                        </div>
+                        <div class="time-box glass-card">
+                            <span id="seconds">00</span>
+                            <small>ثانية</small>
+                        </div>
+                    </div>
+
+                    <div class="hint-card glass-card">
+                        <i class="fas fa-sparkles"></i>
+                        <p>اضغطي على زر الصفحة بالأسفل عشان تقرئي رسالتك وتشوفي ذكرياتنا 💙</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الصفحة 2: الرسالة بتأثير الكتابة حرف بحرف + مؤشر تقدم القراءة -->
+            <section class="page" data-page="1" data-title="رسالة ليكي يا ملك">
+                <div class="section-header header-with-action">
+                    <h2><i class="fas fa-envelope-open-text"></i> رسالة ليكي يا ملك</h2>
+                    <button id="reveal-all-btn" class="mini-btn" type="button" title="إظهار النص كاملاً">
+                        <i class="fas fa-bolt"></i> إظهار الكل
+                    </button>
+                </div>
+
+                <!-- شريط مؤشر تقدم قراءة الرسالة -->
+                <div class="reading-progress-wrap" aria-label="نسبة قراءة الرسالة">
+                    <div class="reading-progress-track">
+                        <div id="reading-progress-bar" class="reading-progress-bar"></div>
+                    </div>
+                    <span id="reading-progress-percent" class="reading-progress-label">0%</span>
+                </div>
+
+                <div class="message-card glass-card scrollable-box" dir="ltr" id="message-box">
+                    <p class="typewriter-line" data-text="Msh 3aref abda2 kalamy ezay, wala awsflek ad eh el youm da momayaz belnesbaly, bas kol elly a3rafo en elnaharda ba2alna 4 sneen mn awel youm 3reftk feeh ya Malak. 4 sneen kamla mn youm ma dakhalty 7ayaty, w mn wa2tha 3addet ayam w mawa2ef w zekrayat kteer, menha elly fakro b kol tafaseelo, w menha elly yemken naseeto, bas akeed kol fatra mn el fatrat di sabet gowaya zekra beshakl aw b akher. ❤️"></p>
+
+                    <p class="typewriter-line" data-text="3arfa, sa3at el wa7ed by2abel ash5as fe 7ayato mn gheir ma ykoun metawa2e3 en homa hayeb2o goz2 mn zekrayato le fatra taweela, w by3ady el wa2t w yektechef en mogarad ma3reftohom kanet 7aga mokhtalefa w momayaza. W da elly 7asal ma3aya, yemken awel youm 3reftk feeh makontesh met5ayel enena neousal le el youm da w ye3ady 3aleina 4 sneen, bas aho el wa2t 3ada, w lesa faker el youm da w mo3tabro mn el ayam elly leha makana 5assa 3andy."></p>
+
+                    <p class="typewriter-line" data-text="Arba3 sneen mesh fatra 2alila, 5osousan lama tkoun malyana b tafaseel w mawa2ef kteer, de7k w kalam w 7ekayat, w aw2at 7elwa w aw2at mesh a7san 7aga. Akeed 7asalet taghayorat kteer, w etghayaret zorouf w a7wal, w yemken 7atta tare2et kalamna w tafkeerna etghayaret, bas da mayemna3sh en feeh 7agat betefdal leha 2emetha mahma el wa2t 3ada."></p>
+
+                    <p class="typewriter-line" data-text="3ayez a2olek en ana momten enny 3reftk, w momten le kol la7za 7elwa kanet benna, w le kol mara de7ekna feha, w le kol maw2ef 5ala 3andy zekra arg3elha w aftakerha. W yemken mesh dayman ba3raf a3aber 3an elly gowaya aw a2ol el kalam elly mafrood yet2al, bas da mesh ma3nah en el zekrayat di mesh mohema 3andy."></p>
+
+                    <p class="typewriter-line" data-text="Ya Malak, atmana mn 2alby en el sneen el gaya tkoun a7la leki, w enek te7a22y kol 7aga nefsek feha, w tefdaly dayman naga7a w mabsoota w مرتاحة el bal, w en Rabena yeb3ed 3anek ay 7aga tedaye2ek w ye3awadek 3an ay youm sa3b 3adety beh."></p>
+
+                    <p class="typewriter-line" data-text="W fel nehay, mesh ha2olek gheir en elnaharda belnesbaly mesh mogarad taree5 benefteker feeh enena et3arafna mn 4 sneen, da youm befakarny en feeh ash5as wogodhom fe 7ayatena byseeb asar w zekrayat betefdal ma3ana mahma el wa2t 3ada."></p>
+
+                    <p class="typewriter-line closing-line" data-text="Kol sana w enty tayeba ya Malak, w kol sana w zekra el youm da 7elwa, w ya Rab nefdal dayman fakreen el ayam el 7elwa, w tekoun elly gaya agmal ❤️"></p>
+                </div>
+            </section>
+
+            <!-- الصفحة 3: معرض الـ 6 صور بميلان وأنيميشن وسحب + إطار خاص لـ ph1 -->
+            <section class="page" data-page="2" data-title="ذكرياتنا في صور">
+                <div class="section-header">
+                    <h2><i class="fas fa-camera-retro"></i> ذكرياتنا في صور</h2>
+                    <p>اضغطي على أي صورة لفتحها واسحبي يمين أو شمال للتقليب</p>
+                </div>
+                <div class="scrollable-box gallery-scroll">
+                    <div class="gallery-grid" id="gallery-grid">
+                        <div class="photo-card glass-card tilt-a featured-ph1" style="--delay: 0.05s" onclick="openLightbox(0)">
+                            <div class="photo-shine"></div>
+                            <span class="featured-ribbon"><i class="fas fa-crown"></i> أول ذكرى ✨</span>
+                            <img src="ph1.jpeg" alt="Memory 1" loading="lazy" onerror="this.onerror=null; this.src='ph1.jpg';">
+                            <span class="photo-num">#01</span>
+                        </div>
+                        <div class="photo-card glass-card tilt-b" style="--delay: 0.12s" onclick="openLightbox(1)">
+                            <div class="photo-shine"></div>
+                            <img src="ph2.jpeg" alt="Memory 2" loading="lazy" onerror="this.onerror=null; this.src='ph2.jpg';">
+                            <span class="photo-num">#02</span>
+                        </div>
+                        <div class="photo-card glass-card tilt-b" style="--delay: 0.19s" onclick="openLightbox(2)">
+                            <div class="photo-shine"></div>
+                            <img src="ph3.jpeg" alt="Memory 3" loading="lazy" onerror="this.onerror=null; this.src='ph3.jpg';">
+                            <span class="photo-num">#03</span>
+                        </div>
+                        <div class="photo-card glass-card tilt-a" style="--delay: 0.26s" onclick="openLightbox(3)">
+                            <div class="photo-shine"></div>
+                            <img src="ph4.jpeg" alt="Memory 4" loading="lazy" onerror="this.onerror=null; this.src='ph4.jpg';">
+                            <span class="photo-num">#04</span>
+                        </div>
+                        <div class="photo-card glass-card tilt-a" style="--delay: 0.33s" onclick="openLightbox(4)">
+                            <div class="photo-shine"></div>
+                            <img src="ph5.jpeg" alt="Memory 5" loading="lazy" onerror="this.onerror=null; this.src='ph5.jpg';">
+                            <span class="photo-num">#05</span>
+                        </div>
+                        <div class="photo-card glass-card tilt-b" style="--delay: 0.40s" onclick="openLightbox(5)">
+                            <div class="photo-shine"></div>
+                            <img src="ph6.jpeg" alt="Memory 6" loading="lazy" onerror="this.onerror=null; this.src='ph6.jpg';">
+                            <span class="photo-num">#06</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الصفحة 4 (الأخيرة): خط الذكريات المتبادل + عداد منذ يوم الاتفاق (25 / 12 / 2023) -->
+            <section class="page" data-page="3" data-title="محطات وذكريات مبتتنسيش">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> محطات وذكريات مبتتنسيش</h2>
+                </div>
+                <div class="scrollable-box timeline-scroll">
+                    <div class="timeline-zigzag">
+                        
+                        <div class="zigzag-row right-side">
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">25 / 12 / 2023</span>
+                                <p>ده اليوم الي حددناه سوا و قولنا ان اليوم ده هنخليه اول يوم عرفتك فيه ✨</p>
+                            </div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-spacer"></div>
+                        </div>
+
+                        <div class="zigzag-row left-side">
+                            <div class="zigzag-spacer"></div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">10 / 10</span>
+                                <p>لقيتك كاتبه التاريخ ده فالنوت اللي اديتهالي و خمني انتي بقا ده تاريخ اي 🤔🤫</p>
+                            </div>
+                        </div>
+
+                        <div class="zigzag-row right-side">
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">15 / 5</span>
+                                <p>التاريخ ده برضه لقيتك كاتباه فالنوت و بتقولي دي انتا احلي حاجه حصلتلي فحياتي 🤍</p>
+                            </div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-spacer"></div>
+                        </div>
+
+                        <div class="zigzag-row left-side">
+                            <div class="zigzag-spacer"></div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">20 / 5</span>
+                                <p>التاريخ ده انتي كتبتي حلم فالنوت حابب اقولك غطيها لامواخزه يعني 😂🛌</p>
+                            </div>
+                        </div>
+
+                        <div class="zigzag-row right-side">
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">رمضان اللي فات 🌙</span>
+                                <p>في رمضان اللي فات انتي فاجئتيني ب حاجه مش هنسهالك عمتا و هيا البلح اللي كان مكتوب عليه <strong>"يارب محمد احمد محمد عبد المنعم يجيب فوق ال 85%"</strong> 🤲❤️</p>
+                            </div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-spacer"></div>
+                        </div>
+
+                        <div class="zigzag-row left-side">
+                            <div class="zigzag-spacer"></div>
+                            <div class="zigzag-node"></div>
+                            <div class="zigzag-card glass-card">
+                                <span class="date-badge">19 / 6 / 2026</span>
+                                <p>اليوم ده انا اتقفلت منك قافله انا لحد دلوقتي معرفش بكلمك ازاي 😅💀</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- عداد منذ أول يوم اتفقنا عليه (25 / 12 / 2023) في آخر صفحة -->
+                    <div class="since-box glass-card">
+                        <div class="since-header">
+                            <span><i class="fas fa-calendar-check"></i> مرّ من أول يوم اتفقنا عليه (25 / 12 / 2023)</span>
+                            <button id="preview-celebration-btn" class="mini-btn" type="button" title="معاينة تأثير الاحتفال">
+                                <i class="fas fa-wand-sparkles"></i> احتفال
+                            </button>
+                        </div>
+                        <div id="since-agreement-grid" class="since-grid">
+                            <div class="since-pill">
+                                <strong id="since-days">000</strong>
+                                <span>يوم</span>
+                            </div>
+                            <div class="since-pill">
+                                <strong id="since-hours">00</strong>
+                                <span>ساعة</span>
+                            </div>
+                            <div class="since-pill">
+                                <strong id="since-minutes">00</strong>
+                                <span>دقيقة</span>
+                            </div>
+                            <div class="since-pill">
+                                <strong id="since-seconds">00</strong>
+                                <span>ثانية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- شريط أزرار التقليب بأسماء الصفحات -->
+        <nav class="page-nav glass-card">
+            <button id="prev-btn" class="nav-btn page-label-btn" type="button" disabled>
+                <i class="fas fa-chevron-right"></i> <span class="btn-page-text">السابق</span>
+            </button>
+            
+            <div class="dots-indicator" id="dots-indicator">
+                <span class="dot active" onclick="goToPage(0)" title="العد التنازلي"></span>
+                <span class="dot" onclick="goToPage(1)" title="رسالة ليكي يا ملك"></span>
+                <span class="dot" onclick="goToPage(2)" title="ذكرياتنا في صور"></span>
+                <span class="dot" onclick="goToPage(3)" title="محطات وذكريات مبتتنسيش"></span>
+            </div>
+
+            <button id="next-btn" class="nav-btn primary-nav page-label-btn" type="button">
+                <span class="btn-page-text">رسالة ليكي يا ملك</span> <i class="fas fa-chevron-left"></i>
+            </button>
+        </nav>
+
+    </main>
+
+    <!-- نافذة تكبير الصور مع دعم السحب -->
+    <div id="lightbox" class="lightbox">
+        <button class="close-lightbox" onclick="closeLightbox()" aria-label="إغلاق">&times;</button>
+        <div class="lightbox-stage" id="lightbox-stage">
+            <button class="lb-arrow lb-prev" onclick="prevPhoto(event)" aria-label="السابق"><i class="fas fa-chevron-right"></i></button>
+            <img id="lightbox-img" src="" alt="Full Memory">
+            <button class="lb-arrow lb-next" onclick="nextPhoto(event)" aria-label="التالي"><i class="fas fa-chevron-left"></i></button>
+        </div>
+        <div class="lightbox-counter" id="lightbox-counter">1 / 6</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
